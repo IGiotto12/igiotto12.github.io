@@ -24,6 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
             'see-sunset': [205, 88],
             'see-paraglider': [122, 230],
             'make-fine-tune': [172, 418],
+            'make-nothing-lost': [478, 488],
             'think-2025-12-11': [745, 42],
             'think-2026-02-03': [870, 112],
             'think-2026-02-04': [875, 186],
@@ -275,7 +276,8 @@ document.addEventListener('DOMContentLoaded', () => {
         } else if (item.modality === 'make') {
             node.classList.add('node-art');
             node.innerHTML = '<span class="art-frame"><img alt="" decoding="async"><video muted loop playsinline preload="none"></video><span class="play-glyph" aria-hidden="true">▶</span></span><span class="node-title"></span>';
-            node.querySelector('img').src = ROOT + item.thumb;
+            // The card shows the same still as the video's poster, so one image serves both.
+            node.querySelector('img').src = ROOT + item.poster;
             const video = node.querySelector('video');
             video.muted = true;
             if (item.preview) video.src = ROOT + item.preview;
@@ -434,6 +436,23 @@ document.addEventListener('DOMContentLoaded', () => {
         marks.insertAdjacentHTML('beforeend', '<span class="tl-end" aria-hidden="true"></span><span class="tl-now" aria-hidden="true">now</span>');
         handle.setAttribute('aria-valuemin', '0');
         handle.setAttribute('aria-valuemax', String(stops.length - 1));
+        fitYears();
+        if (document.fonts) document.fonts.ready.then(fitYears);
+    }
+
+    // On a short axis, busy years can crowd together: drop any year label that would touch
+    // the one before it, or the "now" label at the end.
+    function fitYears() {
+        const labels = [...marks.querySelectorAll('.tl-year')];
+        labels.forEach(yearLabel => { yearLabel.style.visibility = ''; });
+        const nowLeft = marks.querySelector('.tl-now').getBoundingClientRect().left;
+        let lastRight = -Infinity;
+        labels.forEach(yearLabel => {
+            const box = yearLabel.getBoundingClientRect();
+            const crowded = box.left < lastRight + 8 || box.right > nowLeft - 8;
+            yearLabel.style.visibility = crowded ? 'hidden' : '';
+            if (!crowded) lastRight = box.right;
+        });
     }
 
     function shiftWithin(width, x) {
@@ -722,6 +741,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('resize', () => {
         if (!timeline.length) return;
         applyTime();
+        fitYears();
         const img = dialog.open && pwBody.querySelector('.pw-see img');
         if (img) {
             const [w, h] = fitPhoto(byId.get(state.open));

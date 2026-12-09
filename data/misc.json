@@ -42,8 +42,17 @@
       "text": "MECHANICA X MORTALIS — an exploration of AI and artistic expression.",
       "video": "src/fine-t_ne.mp4",
       "preview": "src/fine-t_ne-preview.mp4",
-      "poster": "src/thumbs/fine-t_ne-poster.webp",
-      "thumb": "src/thumbs/fine-t_ne-thumb.webp"
+      "poster": "src/thumbs/fine-t_ne-poster.webp"
+    },
+    {
+      "id": "make-nothing-lost",
+      "modality": "make",
+      "date": "2026-12-01",
+      "title": "Nothing Lost (Except Meaning)",
+      "text": "Small requests for help grow into an AI doing all the work, until the words dissolve into noise.",
+      "video": "src/nothing-lost.mp4",
+      "preview": "src/nothing-lost-preview.mp4",
+      "poster": "src/thumbs/nothing-lost-poster.webp"
     },
     {
       "id": "write-deeper-learning",
